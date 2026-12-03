@@ -58,7 +58,7 @@ test.describe('animación al pulsar', () => {
       await abrir(page, true)
       await sinNavegar(page)
       await registrarAnimaciones(page, 'scale(')
-      await page.locator(selector).click()
+      await page.locator(selector).first().click()
       await expect.poll(() => animados(page)).toEqual([selector.slice(1)])
     })
   }

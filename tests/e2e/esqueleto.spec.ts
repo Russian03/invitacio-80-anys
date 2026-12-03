@@ -82,6 +82,25 @@ test('quien viene con su pareja recibe las gracias para dos', async ({ page }) =
   await expect(page.getByText('Us esperem a tots dos.')).toBeVisible()
 })
 
+test('tras enviar se puede mandar otra respuesta con el formulario vacío', async ({ page }) => {
+  await page.goto('/')
+  await abrirCarta(page)
+  await page.getByLabel('Nom i cognoms').fill('Maria Puig')
+  await page.getByLabel('No hi podré anar').check()
+  await page.getByRole('button', { name: 'Confirmar assistència' }).click()
+  await page.getByRole('button', { name: 'Enviar una altra resposta' }).click()
+
+  await expect(page.locator('#exito')).toBeHidden()
+  await expect(page.getByLabel('Nom i cognoms')).toBeFocused()
+  await expect(page.getByLabel('Nom i cognoms')).toHaveValue('')
+  await expect(page.getByLabel('No hi podré anar')).not.toBeChecked()
+
+  await page.getByLabel('Nom i cognoms').fill('Joan Font')
+  await page.getByLabel('Sí, hi seré', { exact: true }).check()
+  await page.getByRole('button', { name: 'Confirmar assistència' }).click()
+  await expect(page.getByText('Gràcies, Joan Font!', { exact: false })).toBeVisible()
+})
+
 test('la build lleva CSP y robots', async ({ page }) => {
   await page.goto('/')
   await abrirCarta(page)
