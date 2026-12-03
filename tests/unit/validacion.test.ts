@@ -25,7 +25,7 @@ describe('validarRespuesta', () => {
     })
     expect(resultado).toEqual({
       ok: true,
-      respuesta: { nom: 'Maria Puig', assistira: true, alergens: 'gluten' },
+      respuesta: { nom: 'Maria Puig', assistira: true, parella: false, alergens: 'gluten' },
     })
   })
 
@@ -60,13 +60,18 @@ describe('validarRespuesta', () => {
     it('los espacios de los extremos no cuentan para el máximo', () => {
       expect(validarRespuesta(con({ nom: ` ${'a'.repeat(80)} ` })).ok).toBe(true)
     })
-    it('HTML como nombre pasa sin cambios (escapar es cosa de la salida)', () => {
-      const nom = '<img src=x onerror=alert(1)>'
-      const resultado = validarRespuesta(con({ nom }))
-      expect(resultado.ok && resultado.respuesta.nom).toBe(nom)
+    it.each(['<img src=x onerror=alert(1)>', 'Núria Çabrera 🎉', 'Núria 2'])('rechaza %s', (nom) => {
+      expect(erroresDe(con({ nom })).nom).toBe(ERRORES.nomSoloLetras)
     })
-    it('acepta acentos y emojis', () => {
-      expect(validarRespuesta(con({ nom: 'Núria Çabrera 🎉' })).ok).toBe(true)
+    it('rechaza una familia', () => {
+      expect(erroresDe(con({ nom: 'Familia Díaz Carreras' })).nom).toBe(ERRORES.nomGrupo)
+    })
+    it('acepta acentos', () => {
+      expect(validarRespuesta(con({ nom: 'Núria Çabrera' })).ok).toBe(true)
+    })
+    it('viene con su pareja', () => {
+      const resultado = validarRespuesta(con({ assistira: 'parella' }))
+      expect(resultado.ok && resultado.respuesta).toMatchObject({ assistira: true, parella: true })
     })
   })
 

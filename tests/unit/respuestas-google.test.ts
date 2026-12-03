@@ -70,28 +70,36 @@ describe('script de respuestas', () => {
     'neutraliza %s para que nunca se ejecute como fórmula',
     (valor) => {
       const s = cargar()
-      s.enviar({ nom: valor, assistira: true, alergens: valor })
-      expect(s.filas()[1]!.slice(1)).toEqual([`· ${valor}`, 'Sí', `· ${valor}`])
+      s.enviar({ ...maria, alergens: valor })
+      expect(s.filas()[1]!.slice(1)).toEqual(['Maria Puig', 'Sí', `· ${valor}`])
     },
   )
 
   it('no deja colar fórmulas detrás de espacios o saltos de línea', () => {
     const s = cargar()
-    s.enviar({ nom: '  \t=1+1', assistira: true, alergens: '\r\n =2' })
-    expect(s.filas()[1]!.slice(1)).toEqual(['· =1+1', 'Sí', '· =2'])
+    s.enviar({ ...maria, alergens: '\r\n =2' })
+    expect(s.filas()[1]!.slice(1)).toEqual(['Maria Puig', 'Sí', '· =2'])
   })
 
   it('quita saltos de línea y caracteres de control, también del asunto del correo', () => {
     const s = cargar({ correo: true })
-    s.enviar({ nom: 'Maria\r\nBcc: otra\u0000persona', assistira: true, alergens: 'gluten\nlactosa' })
-    expect(s.filas()[1]!.slice(1)).toEqual(['Maria Bcc: otra persona', 'Sí', 'gluten lactosa'])
-    expect(s.enviarCorreo.mock.calls[0]).toContain('Nova resposta: Maria Bcc: otra persona')
+    s.enviar({ nom: 'Maria\r\nPuig\u0000Font', assistira: true, alergens: 'gluten\nlactosa' })
+    expect(s.filas()[1]!.slice(1)).toEqual(['Maria Puig Font', 'Sí', 'gluten lactosa'])
+    expect(s.enviarCorreo.mock.calls[0]).toContain('Nova resposta: Maria Puig Font')
   })
 
-  it('el HTML y el código se guardan como texto sin más', () => {
+  it('el código en los alérgenos se guarda como texto sin más', () => {
     const s = cargar()
-    s.enviar({ nom: '<script>alert(1)</script>', assistira: true, alergens: "'; DROP TABLE x; --" })
-    expect(s.filas()[1]!.slice(1)).toEqual(['<script>alert(1)</script>', 'Sí', "· '; DROP TABLE x; --"])
+    s.enviar({ ...maria, alergens: "'; DROP TABLE x; --" })
+    expect(s.filas()[1]!.slice(1)).toEqual(['Maria Puig', 'Sí', "· '; DROP TABLE x; --"])
+  })
+
+  it('anota quien viene con su pareja', () => {
+    const s = cargar()
+    s.enviar({ ...maria, parella: true })
+    s.enviar({ ...maria, assistira: false, parella: true })
+    expect(s.filas()[1]![2]).toBe('Sí, amb parella')
+    expect(s.filas()[2]![2]).toBe('No')
   })
 
   it('solo guarda los tres datos del formulario, aunque lleguen más', () => {
@@ -114,6 +122,8 @@ describe('script de respuestas', () => {
     ['no es JSON', 'hola'],
     ['está vacía', 'null'],
     ['no tiene nombre', { ...maria, nom: '   ' }],
+    ['lleva números en el nombre', { ...maria, nom: 'Maria 2' }],
+    ['firma como una familia', { ...maria, nom: 'Familia Puig' }],
     ['tiene un nombre demasiado largo', { ...maria, nom: 'a'.repeat(81) }],
     ['no dice si asiste', { ...maria, assistira: 'sí' }],
     ['tiene alérgenos demasiado largos', { ...maria, alergens: 'a'.repeat(301) }],

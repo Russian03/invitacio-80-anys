@@ -93,7 +93,7 @@ export function iniciarFormulario(form: HTMLFormElement, enviar: EnviarRespuesta
         resultado = { ok: false, motivo: 'xarxa' }
       }
       if (resultado.ok) {
-        exitoTexto.textContent = textoExito(respuesta.nom, respuesta.assistira)
+        exitoTexto.textContent = textoExito(respuesta.nom, respuesta.assistira, respuesta.parella)
         form.hidden = true
         exito.hidden = false
       } else {

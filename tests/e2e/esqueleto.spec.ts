@@ -13,10 +13,10 @@ test('muestra la mesa marrón #462827 y la carta en catalán', async ({ page, is
   await expect(page.locator('html')).toHaveAttribute('lang', 'ca')
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(70, 40, 39)')
   await expect(page.getByText('80è aniversari')).toBeVisible()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('de la Kika')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kika')
   await expect(page.getByRole('heading', { name: 'On i quan?' })).toBeVisible()
   if (isMobile) {
-    await expect(page.locator('.presentacio p')).toHaveCSS('font-size', '20px')
+    await expect(page.locator('.presentacio p')).toHaveCSS('font-size', '23px')
   }
 })
 
@@ -34,7 +34,7 @@ test('confirma con Gràcies y el nombre sin cambiar la URL', async ({ page }) =>
   await page.goto('/')
   await abrirCarta(page)
   await page.getByLabel('Nom i cognoms').fill('Maria')
-  await page.getByLabel('Sí, hi seré').check()
+  await page.getByLabel('Sí, hi seré', { exact: true }).check()
   const boton = page.getByRole('button', { name: 'Confirmar assistència' })
   await boton.click()
   const enviando = page.getByRole('button', { name: 'Enviant…' })
@@ -56,16 +56,30 @@ test('muestra errores en catalán si se envía vacío', async ({ page }) => {
   await expect(page.locator('input[name="assistira"]').first()).toHaveAttribute('aria-invalid', 'true')
 })
 
-test('el nombre se muestra como texto', async ({ page }) => {
-  const nombre = '<img src=x onerror=window.__xss=1>'
+test('un nombre que no es de una persona no se envía', async ({ page }) => {
   await page.goto('/')
   await abrirCarta(page)
-  await page.getByLabel('Nom i cognoms').fill(nombre)
   await page.getByLabel('No hi podré anar').check()
+  const casos = [
+    ['<img src=x>', 'sense números ni signes'],
+    ['Maria 2', 'sense números ni signes'],
+    ['Famila Puig', 'd’una persona'],
+  ] as const
+  for (const [nom, error] of casos) {
+    await page.getByLabel('Nom i cognoms').fill(nom)
+    await page.getByRole('button', { name: 'Confirmar assistència' }).click()
+    await expect(page.locator('#error-nom')).toContainText(error)
+  }
+  await expect(page.locator('#exito')).toBeHidden()
+})
+
+test('quien viene con su pareja recibe las gracias para dos', async ({ page }) => {
+  await page.goto('/')
+  await abrirCarta(page)
+  await page.getByLabel('Nom i cognoms').fill('Maria Puig')
+  await page.getByLabel('Sí, hi seré amb la meva parella').check()
   await page.getByRole('button', { name: 'Confirmar assistència' }).click()
-  await expect(page.locator('#exito-texto')).toContainText(nombre)
-  await expect(page.locator('#exito img')).toHaveCount(0)
-  expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined()
+  await expect(page.getByText('Us esperem a tots dos.')).toBeVisible()
 })
 
 test('la build lleva CSP y robots', async ({ page }) => {

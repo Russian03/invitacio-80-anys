@@ -1,3 +1,4 @@
+import { esGrupo, soloLetras } from './nombre'
 import { ERRORES } from './textos'
 
 export type Campo = 'nom' | 'assistira' | 'alergens'
@@ -11,6 +12,8 @@ export interface EntradaFormulario {
 export interface Respuesta {
   nom: string
   assistira: boolean
+  /** Viene con su pareja: cuentan dos. */
+  parella: boolean
   alergens: string
 }
 
@@ -26,6 +29,8 @@ function errorDeNom(nom: string): string | undefined {
   if (nom.length === 0) return ERRORES.nomVacio
   if (nom.length < LIMITES.nomMin) return ERRORES.nomCorto
   if (nom.length > LIMITES.nomMax) return ERRORES.nomLargo
+  if (!soloLetras(nom)) return ERRORES.nomSoloLetras
+  if (esGrupo(nom)) return ERRORES.nomGrupo
   return undefined
 }
 
@@ -41,9 +46,10 @@ export function validarRespuesta(entrada: EntradaFormulario): ValidacionRespuest
 
   const errorNom = errorDeNom(nom)
   if (errorNom) errores.nom = errorNom
-  if (entrada.assistira !== 'sí' && entrada.assistira !== 'no') errores.assistira = ERRORES.assistira
+  const { assistira } = entrada
+  if (assistira !== 'sí' && assistira !== 'parella' && assistira !== 'no') errores.assistira = ERRORES.assistira
   if (alergens.length > LIMITES.alergensMax) errores.alergens = ERRORES.alergensLargo
 
   if (Object.keys(errores).length > 0) return { ok: false, errores }
-  return { ok: true, respuesta: { nom, assistira: entrada.assistira === 'sí', alergens } }
+  return { ok: true, respuesta: { nom, assistira: assistira !== 'no', parella: assistira === 'parella', alergens } }
 }

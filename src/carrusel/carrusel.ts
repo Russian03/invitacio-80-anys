@@ -8,8 +8,6 @@ import { TEXTO_NO_DISPONIBLE } from './textos'
 
 /** Margen sobre la duración antes de dar por terminada una animación que no avisa. */
 const MARGEN_TOPE_MS = 500
-/** Parte de la pila que tiene que verse para que las fotos pasen. */
-const FRACCION_A_LA_VISTA = 0.6
 
 const giroDe = (foto: HTMLElement) => parseGrados(getComputedStyle(foto).getPropertyValue('--giro'))
 
@@ -54,7 +52,6 @@ export function iniciarCarrusel(seccion: HTMLElement): void {
   let animando = false
   /** Puntero que mantiene pulsada la pila. */
   let sujeta: { readonly puntero: number; readonly tactil: boolean } | null = null
-  let aLaVista = false
   let espera: ReturnType<typeof setTimeout> | undefined
 
   /** Capas y visibilidad para el lector de pantalla según la foto de arriba. */
@@ -76,7 +73,6 @@ export function iniciarCarrusel(seccion: HTMLElement): void {
     if (animando) return
     const puede = puedePasarSola({
       abierta: document.body.dataset.estado === 'abierta',
-      aLaVista,
       pestanaVisible: !document.hidden,
       sujeta: sujeta !== null,
       conTeclado: pila.matches(':focus-visible'),
@@ -150,14 +146,6 @@ export function iniciarCarrusel(seccion: HTMLElement): void {
   pila.addEventListener('blur', revisar)
   document.addEventListener('visibilitychange', revisar)
   new MutationObserver(revisar).observe(document.body, { attributeFilter: ['data-estado'] })
-  // Sin IntersectionObserver no pasan solas: quedan las flechas del teclado
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(
-      (entradas) => {
-        aLaVista = (entradas.at(-1)?.intersectionRatio ?? 0) >= FRACCION_A_LA_VISTA
-        programar()
-      },
-      { threshold: FRACCION_A_LA_VISTA },
-    ).observe(pila)
-  }
+  // La carta puede estar ya abierta al llegar aquí
+  programar()
 }

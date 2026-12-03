@@ -7,6 +7,7 @@
     <title>Invitació 80 anys</title>
     <link rel="preload" as="image" href="/img/fondo-escena.webp" type="image/webp" />
     <link rel="preload" as="font" type="font/woff2" href="/fuentes/pinyon-script-latin-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fuentes/cormorant-garamond-latin-wght.woff2" crossorigin />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -35,8 +36,8 @@
       </div>
       <article id="carta" class="carta" aria-labelledby="titol">
         <header class="carta-cabecera">
-          <p class="subtitulo" data-entrada>80<span class="ordinal">è</span> aniversari</p>
-          <h1 id="titol" tabindex="-1" class="titulo-script" data-entrada>de la Kika</h1>
+          <p class="subtitulo" data-entrada><span class="sin-partir">80<span class="ordinal">è</span> aniversari</span> <span class="sin-partir">de la</span></p>
+          <h1 id="titol" tabindex="-1" class="titulo-script" data-entrada>Kika</h1>
         </header>
 
         <div class="presentacio" data-entrada>
@@ -85,7 +86,7 @@
             <p class="hora">A les <time datetime="14:00">14 h</time></p>
             <div class="lloc">
               <p class="texto-script">Mas Blanc</p>
-              <address class="adreca">Camí de Dalt d’Alella,&nbsp;15</address>
+              <address class="adreca">Camí de Dalt d’Alella,&nbsp;15, Tiana</address>
             </div>
           </div>
           <a class="pastilla" href="https://www.google.com/maps/place/Restaurant+Mas+Blanc+Tiana/@41.487382,2.267159,628m/data=!3m2!1e3!4b1!4m6!3m5!1s0x12a4ba31becadc2f:0x8e846421e3b0a1f5!8m2!3d41.487378!4d2.2697339!16s%2Fg%2F11b8b2nqg6" target="_blank" rel="noopener noreferrer">
@@ -95,7 +96,7 @@
         </section>
 
         <aside class="regal" aria-label="Aportació">
-          <p>Si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts.</p>
+          <p>No admeto regals, però si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts.</p>
           <dl class="compte">
             <dt>Número de compte</dt>
             <!-- PROVISIONAL: número de cuenta pendiente. Cambiar los dos span por el número en texto normal -->
@@ -116,6 +117,7 @@
               <legend>Hi seràs?</legend>
               <div class="opciones">
                 <label class="opcion"><input type="radio" name="assistira" value="sí" required /> <span>Sí, hi seré</span></label>
+                <label class="opcion"><input type="radio" name="assistira" value="parella" required /> <span>Sí, hi seré amb la meva parella</span></label>
                 <label class="opcion"><input type="radio" name="assistira" value="no" required /> <span>No hi podré anar</span></label>
               </div>
               <p id="error-assistira" class="error-campo" hidden></p>

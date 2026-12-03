@@ -341,12 +341,12 @@ test.describe('carrusel: pase automático', () => {
     await expect.poll(() => arriba(page)).toBe(3)
   })
 
-  test('mientras no se ven, no pasan', async ({ page }) => {
+  test('siguen pasando aunque no estén en pantalla', async ({ page }) => {
     await abrirConReloj(page)
     await page.locator('#form-confirmacio button[type="submit"]').scrollIntoViewIfNeeded()
     await fotograma(page)
-    await adelantar(page, 20_000)
-    expect(await arriba(page)).toBe(1)
+    await adelantar(page)
+    await expect.poll(() => arriba(page)).toBe(2)
   })
 
   test('con el ratón encima siguen pasando: al bajar con la rueda el cursor queda sobre las fotos', async ({ page }) => {
