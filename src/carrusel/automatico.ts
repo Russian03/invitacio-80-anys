@@ -12,8 +12,6 @@ export function esperaTrasPaso(duracionPasoMs: number): number {
 export interface Condiciones {
   /** La carta ha terminado de abrirse. */
   readonly abierta: boolean
-  /** La mayor parte de la pila está en pantalla. */
-  readonly aLaVista: boolean
   readonly pestanaVisible: boolean
   /** Un dedo o el botón del ratón mantiene pulsada la pila. */
   readonly sujeta: boolean
@@ -26,5 +24,5 @@ export interface Condiciones {
  * cuenta: al bajar con la rueda el cursor queda sobre las fotos y parecería que no avanzan.
  */
 export function puedePasarSola(c: Condiciones): boolean {
-  return c.abierta && c.aLaVista && c.pestanaVisible && !c.sujeta && !c.conTeclado
+  return c.abierta && c.pestanaVisible && !c.sujeta && !c.conTeclado
 }

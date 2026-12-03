@@ -76,10 +76,12 @@ La hoja se actualiza sola: el script corre en Google y añade la fila en el mome
 
 | Celda | Fórmula |
 |---|---|
-| Vienen | `=COUNTUNIQUEIFS(Respostes!B2:B; Respostes!C2:C; "Sí")` |
+| Personas que vienen | `=COUNTUNIQUEIFS(Respostes!B2:B; Respostes!C2:C; "Sí") + 2*COUNTUNIQUEIFS(Respostes!B2:B; Respostes!C2:C; "Sí, amb parella")` |
 | No vienen | `=COUNTUNIQUEIFS(Respostes!B2:B; Respostes!C2:C; "No")` |
 
-Quien responda dos veces con el mismo nombre cuenta una sola vez.
+Quien responda dos veces con el mismo nombre y la misma opción cuenta una sola vez. Si cambia de opción, hay que borrar su fila antigua.
+
+El nombre tiene que ser el de una persona: la web y el script rechazan números, signos y grupos como «Família Puig».
 
 ## Publicación
 
@@ -111,4 +113,4 @@ Antes de publicar, recordar que serán visibles para cualquiera el código y la 
 
 ## Licencias
 
-Las fuentes Pinyon Script y Albert Sans se distribuyen con licencia OFL 1.1 (ver `public/fuentes/`). El resto del proyecto: todos los derechos reservados.
+Las fuentes Pinyon Script y Cormorant Garamond se distribuyen con licencia OFL 1.1 (ver `public/fuentes/`). El resto del proyecto: todos los derechos reservados.

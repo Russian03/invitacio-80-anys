@@ -3,7 +3,6 @@ import { INTERVALO_FOTO_MS, esperaTrasPaso, puedePasarSola, type Condiciones } f
 
 const TODO_A_FAVOR: Condiciones = {
   abierta: true,
-  aLaVista: true,
   pestanaVisible: true,
   sujeta: false,
   conTeclado: false,
@@ -25,11 +24,11 @@ describe('puedePasarSola', () => {
     expect(esperaTrasPaso(paso)).toBe(espera)
   })
 
-  it('pasa sola con la carta abierta, la pila a la vista y nadie tocándola', () => {
+  it('pasa sola con la carta abierta y nadie tocándola', () => {
     expect(puedePasarSola(TODO_A_FAVOR)).toBe(true)
   })
 
-  it.each(['abierta', 'aLaVista', 'pestanaVisible'] as const)('no pasa si falta «%s»', (clave) => {
+  it.each(['abierta', 'pestanaVisible'] as const)('no pasa si falta «%s»', (clave) => {
     expect(puedePasarSola({ ...TODO_A_FAVOR, [clave]: false })).toBe(false)
   })
 

@@ -1,5 +1,5 @@
 /** Descriptores de las fuentes propias de la carta. Deben coincidir con los `@font-face` de base.css. */
-export const FUENTES_CARTA = ['400 1em "Pinyon Script"', '400 1em "Albert Sans"', '600 1em "Albert Sans"'] as const
+export const FUENTES_CARTA = ['400 1em "Pinyon Script"', '500 1em "Cormorant Garamond"', '700 1em "Cormorant Garamond"'] as const
 
 /**
  * Pide de forma explícita cada fuente de la carta: `document.fonts.ready` puede resolver

@@ -734,7 +734,11 @@ test.describe('apertura con vídeo', () => {
       mesa.scrollTo(0, mesa.scrollHeight)
     })
     await page.waitForTimeout(300)
-    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+    // Las fotos pasan solas aunque no se vean: sus animaciones no las provoca el desplazamiento
+    const ajenas = await page.evaluate(
+      () => document.getAnimations().filter((a) => !(a.effect as KeyframeEffect).target?.closest('.foto')).length,
+    )
+    expect(ajenas).toBe(0)
   })
 
   test('la CSP de la build permite el vídeo solo del propio sitio', async ({ page }) => {

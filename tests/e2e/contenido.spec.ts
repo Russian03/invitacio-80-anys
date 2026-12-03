@@ -9,12 +9,12 @@ test.describe('tipografías propias', () => {
     // check() devuelve true si la familia no está declarada, así que también se comprueba que las caras declaradas están cargadas
     const cargadas = await page.evaluate(() => ({
       script: document.fonts.check('1em "Pinyon Script"'),
-      texto: document.fonts.check('600 1em "Albert Sans"'),
+      texto: document.fonts.check('700 1em "Cormorant Garamond"'),
       caras: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')),
     }))
     expect(cargadas.script).toBe(true)
     expect(cargadas.texto).toBe(true)
-    expect(cargadas.caras).toEqual(expect.arrayContaining(['Pinyon Script', 'Albert Sans']))
+    expect(cargadas.caras).toEqual(expect.arrayContaining(['Pinyon Script', 'Cormorant Garamond']))
   })
 
   test('los woff2 salen de /fuentes/ y la de script se pide una sola vez', async ({ page }) => {
@@ -32,7 +32,7 @@ test.describe('tipografías propias', () => {
     expect(respuestas.filter((r) => r.url.includes('pinyon-script'))).toHaveLength(1)
   })
 
-  test('el título usa Pinyon Script sin cursiva artificial y el cuerpo Albert Sans', async ({ page }) => {
+  test('el título usa Pinyon Script sin cursiva artificial y el cuerpo Cormorant Garamond', async ({ page }) => {
     await page.goto('/')
     await abrirCarta(page)
     const titulo = await page.locator('#titol').evaluate((el) => {
@@ -42,14 +42,14 @@ test.describe('tipografías propias', () => {
     expect(titulo.familia.startsWith('"Pinyon Script"')).toBe(true)
     expect(titulo.estilo).toBe('normal')
     const cuerpo = await page.locator('.presentacio p').evaluate((el) => getComputedStyle(el).fontFamily)
-    expect(cuerpo.startsWith('"Albert Sans"')).toBe(true)
+    expect(cuerpo.startsWith('"Cormorant Garamond"')).toBe(true)
   })
 
-  test('la cabecera dice «80è aniversari de la Kika», con la è del ordinal en minúscula', async ({ page }) => {
+  test('la cabecera dice «80è aniversari de la» y «Kika», con la è del ordinal en minúscula', async ({ page }) => {
     await page.goto('/')
     await abrirCarta(page)
     const cabecera = page.locator('.carta-cabecera')
-    await expect(cabecera.locator('p, h1')).toHaveText(['80è aniversari', 'de la Kika'])
+    await expect(cabecera.locator('p, h1')).toHaveText(['80è aniversari de la', 'Kika'])
     // El sobretítulo va en mayúsculas, pero el ordinal se escribe «80è», no «80È»
     await expect(cabecera.locator('.subtitulo')).toHaveCSS('text-transform', 'uppercase')
     await expect(cabecera.locator('.ordinal')).toHaveText('è')
@@ -61,7 +61,7 @@ test.describe('tipografías propias', () => {
       await page.setViewportSize({ width, height: 700 })
       await page.goto('/')
       await abrirCarta(page)
-      const lineas = await page.locator('.carta-cabecera .subtitulo').evaluate((e) => {
+      const lineas = await page.locator('.carta-cabecera .sin-partir').first().evaluate((e) => {
         const rango = document.createRange()
         rango.selectNodeContents(e)
         return new Set([...rango.getClientRects()].map((r) => Math.round(r.bottom / 8))).size
@@ -70,11 +70,11 @@ test.describe('tipografías propias', () => {
     })
   }
 
-  test('la fuente de script se precarga con crossorigin', async ({ page }) => {
+  test('las dos fuentes se precargan con crossorigin', async ({ page }) => {
     await page.goto('/')
-    const precarga = page.locator('link[rel="preload"][as="font"][crossorigin]')
-    await expect(precarga).toHaveCount(1)
-    await expect(precarga).toHaveAttribute('href', '/fuentes/pinyon-script-latin-400.woff2')
+    const precargas = page.locator('link[rel="preload"][as="font"][crossorigin]')
+    await expect(precargas).toHaveCount(2)
+    await expect(precargas.first()).toHaveAttribute('href', '/fuentes/pinyon-script-latin-400.woff2')
   })
 })
 
@@ -110,7 +110,7 @@ test.describe('bloques de contenido', () => {
   test('los acentos, el apóstrofo y el punto volado se ven tal cual', async ({ page }) => {
     await page.goto('/')
     await abrirCarta(page)
-    await expect(page.getByText('Camí de Dalt d’Alella, 15')).toBeVisible()
+    await expect(page.getByText('Camí de Dalt d’Alella, 15, Tiana')).toBeVisible()
     await expect(page.getByPlaceholder('Al·lèrgens o intoleràncies (opcional)')).toBeVisible()
   })
 })
@@ -178,7 +178,7 @@ test.describe('on i quan', () => {
     await expect(bloque.locator('.hora')).toHaveText('A les 14 h')
     await expect(bloque.locator('.hora time')).toHaveAttribute('datetime', '14:00')
     await expect(bloque.locator('.texto-script')).toHaveText('Mas Blanc')
-    await expect(bloque.locator('address')).toHaveText('Camí de Dalt d’Alella, 15')
+    await expect(bloque.locator('address')).toHaveText('Camí de Dalt d’Alella, 15, Tiana')
     const y = await bloque.evaluate((b) =>
       ['.calendari', '.dades', '.pastilla'].map((s) => b.querySelector(s)!.getBoundingClientRect().top),
     )
@@ -302,10 +302,10 @@ test.describe('fecha en forma de calendario', () => {
 })
 
 test.describe('estilos de los bloques', () => {
-  test('el cuerpo mide 20 px en móvil y 22 px en escritorio', async ({ page, isMobile }) => {
+  test('el cuerpo mide 23 px en móvil y 25 px en escritorio', async ({ page, isMobile }) => {
     await page.goto('/')
     await abrirCarta(page)
-    await expect(page.locator('.presentacio p')).toHaveCSS('font-size', isMobile ? '20px' : '22px')
+    await expect(page.locator('.presentacio p')).toHaveCSS('font-size', isMobile ? '23px' : '25px')
   })
 
   test('el texto script mide 36 px en Pinyon Script y es marrón #462827; los títulos de apartado también son script', async ({ page }) => {
@@ -399,7 +399,7 @@ test.describe('separaciones entre apartados', () => {
     })
   }
 })
-const REGAL = 'Si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts.'
+const REGAL = 'No admeto regals, però si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts.'
 
 test.describe('aportación', () => {
   test('el texto está en catalán, con el número de cuenta marcado como pendiente', async ({ page }) => {
@@ -646,6 +646,6 @@ test.describe('formulario de respuesta', () => {
     await opcion.click()
     await expect(opcion.locator('input')).toBeChecked()
     expect(await circulo()).toContain('radial-gradient')
-    await expect(opcion).toHaveCSS('font-weight', '600')
+    await expect(opcion).toHaveCSS('font-weight', '700')
   })
 })

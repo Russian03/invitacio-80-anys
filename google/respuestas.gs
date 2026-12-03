@@ -14,6 +14,9 @@ const NOMBRE_HOJA = 'Respostes'
 /** Topes de seguridad contra envíos masivos o desmesurados. */
 const MAX_RESPUESTAS = 500
 const MAX_CUERPO = 2500
+/** Palabras que hablan de varias personas. */
+const DE_GRUPO =
+  'fam flia familia families familias family matrimoni matrimonio parella pareja germans hermanos fills hijos nets nietos cosins primos tots todos amics amigos grup grupo'.split(' ')
 const CABECERA = ['Data', 'Nom i cognoms', 'Hi serà?', 'Al·lèrgens o intoleràncies']
 
 function doPost(evento) {
@@ -63,7 +66,9 @@ function leer(evento) {
     if (nom.length < 2 || nom.length > 80) return null
     if (typeof datos.assistira !== 'boolean') return null
     if (typeof datos.alergens !== 'string' || datos.alergens.length > 300) return null
-    return { nom: nom, assistira: datos.assistira, alergens: limpiar(datos.alergens) }
+    if (!esUnaPersona(nom)) return null
+    const parella = datos.assistira && datos.parella === true
+    return { nom: nom, assistira: datos.assistira, parella: parella, alergens: limpiar(datos.alergens) }
   } catch (error) {
     return null
   }
@@ -83,7 +88,26 @@ function comoTexto(texto) {
 }
 
 function siONo(respuesta) {
-  return respuesta.assistira ? 'Sí' : 'No'
+  if (!respuesta.assistira) return 'No'
+  return respuesta.parella ? 'Sí, amb parella' : 'Sí'
+}
+
+/** El nombre de una sola persona: la misma regla que `src/formulario/nombre.ts`. */
+function esUnaPersona(nom) {
+  if (!/^\p{L}[\p{L}\p{M} .'’·-]*$/u.test(nom)) return false
+  const palabras = nom.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^a-z]+/)
+  return !palabras.some((palabra) => DE_GRUPO.indexOf(palabra) !== -1 || casiFamilia(palabra))
+}
+
+/** «familia» con una letra de más, de menos, cambiada o dos cambiadas de sitio. */
+function casiFamilia(palabra) {
+  const buena = 'familia'
+  if (palabra.charAt(0) !== 'f' || Math.abs(palabra.length - buena.length) > 1) return false
+  let i = 0
+  while (i < buena.length && palabra[i] === buena[i]) i++
+  const resto = (a, b) => palabra.slice(a) === buena.slice(b)
+  const cambiadas = palabra[i] === buena[i + 1] && palabra[i + 1] === buena[i] && resto(i + 2, i + 2)
+  return resto(i + 1, i + 1) || resto(i + 1, i) || resto(i, i + 1) || cambiadas
 }
 
 function hojaDeRespuestas() {

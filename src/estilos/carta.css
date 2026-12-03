@@ -88,7 +88,7 @@
 .subtitulo {
   margin: 0;
   font-size: var(--texto-subtitulo);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -99,6 +99,11 @@
     font-size: 1.25rem;
     letter-spacing: 0.08em;
   }
+}
+
+/* La cabecera solo se parte entre «80è aniversari» y «de la» */
+.sin-partir {
+  white-space: nowrap;
 }
 
 /* «80è»: la letra del ordinal no pasa a mayúscula */
@@ -133,7 +138,7 @@
   }
 }
 
-/* Título de apartado, en la letra de «de la Kika» */
+/* Título de apartado, en la letra de «Kika» */
 .titulo-seccion {
   margin: 0 0 var(--esp-4);
   font-family: var(--fuente-script);

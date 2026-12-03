@@ -21,7 +21,7 @@ legend {
   display: block;
   padding: 0;
   margin-bottom: var(--esp-1);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
 }
 
@@ -85,12 +85,12 @@ textarea:focus-visible {
   gap: var(--esp-3);
   min-height: 52px;
   margin: 0;
-  font-weight: 400;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .opcion:has(input:checked) {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Casilla redonda dibujada: aro marrón y, marcada, un punto dentro */
@@ -130,7 +130,7 @@ textarea:focus-visible {
 .error-envio {
   margin: var(--esp-2) 0 0;
   font-size: var(--texto-nota);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-error);
 }
 
@@ -149,7 +149,7 @@ textarea[aria-invalid='true'] {
   min-height: 58px;
   padding: 0 var(--esp-5);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-papel);
   background-color: var(--color-principal);
   border: 0;
@@ -176,7 +176,7 @@ textarea[aria-invalid='true'] {
 .exito {
   position: relative;
   margin-top: var(--esp-5);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-exito);
   text-align: center;
 }

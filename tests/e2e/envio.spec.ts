@@ -19,7 +19,7 @@ test('la respuesta se manda al destino configurado y entonces se da las gracias'
   const enviada = await peticion
   expect(enviada.method()).toBe('POST')
   expect(enviada.headers()['content-type']).toContain('text/plain')
-  expect(enviada.postDataJSON()).toEqual({ nom: 'Maria Puig', assistira: false, alergens: 'gluten' })
+  expect(enviada.postDataJSON()).toEqual({ nom: 'Maria Puig', assistira: false, parella: false, alergens: 'gluten' })
   await expect(page.getByText('Gràcies per avisar, Maria Puig. Et trobarem a faltar.')).toBeVisible()
 })
 

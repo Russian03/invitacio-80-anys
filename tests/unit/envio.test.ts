@@ -3,7 +3,7 @@ import { TOPE_ENVIO_MS, crearEnvio, urlValida } from '../../src/formulario/envio
 import type { Respuesta } from '../../src/formulario/validacion'
 import { URL_PRUEBA } from '../destino-prueba'
 
-const respuesta: Respuesta = { nom: 'Maria', assistira: true, alergens: 'gluten' }
+const respuesta: Respuesta = { nom: 'Maria', assistira: true, parella: false, alergens: 'gluten' }
 const contesta = (cuerpo: string, status = 200) => vi.fn<typeof fetch>(async () => new Response(cuerpo, { status }))
 
 describe('urlValida', () => {
