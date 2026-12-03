@@ -185,6 +185,10 @@ textarea[aria-invalid='true'] {
   margin: 0;
 }
 
+.exito button {
+  margin-top: var(--esp-5);
+}
+
 /* Columna estrecha y centrada: las líneas de escritura no cruzan toda la carta */
 @media (min-width: 720px) {
   .carta > .resposta {

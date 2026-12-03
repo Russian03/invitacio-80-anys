@@ -503,7 +503,7 @@ test.describe('formulario de respuesta', () => {
     await page.setViewportSize({ width: 320, height: 700 })
     await page.goto('/')
     await abrirCarta(page)
-    expect(await lineas(page, '.boton-primario')).toBe(1)
+    expect(await lineas(page, '#form-confirmacio .boton-primario')).toBe(1)
     expect(await lineas(page, '.lloc .texto-script')).toBe(1)
   })
 

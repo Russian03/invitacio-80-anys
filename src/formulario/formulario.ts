@@ -63,6 +63,14 @@ export function iniciarFormulario(form: HTMLFormElement, enviar: EnviarRespuesta
   const textoOriginalBoton = boton.textContent
   let enviando = false
 
+  // Desde el mismo móvil puede confirmar otra persona: el formulario vuelve vacío
+  exito.querySelector('#altra-resposta')?.addEventListener('click', () => {
+    form.reset()
+    exito.hidden = true
+    form.hidden = false
+    form.querySelector<HTMLInputElement>('#nom')?.focus()
+  })
+
   form.addEventListener('submit', async (evento) => {
     evento.preventDefault()
     if (enviando) return
