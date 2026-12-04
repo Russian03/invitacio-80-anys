@@ -402,10 +402,10 @@ test.describe('separaciones entre apartados', () => {
     })
   }
 })
-const REGAL = 'No admeto regals, però si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts. Si voleu donar, demaneu-me el número de compte del menjador.'
+const REGAL = 'No admeto regals, però si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts. Número de compte del menjador: ES71 0049 4266 6025 1404 4685'
 
 test.describe('aportación', () => {
-  test('el texto está en catalán, sin publicar el número de cuenta', async ({ page }) => {
+  test('el texto está en catalán, con el número de cuenta del menjador', async ({ page }) => {
     await page.goto('/')
     await abrirCarta(page)
     const regal = page.getByRole('complementary', { name: 'Aportació' })

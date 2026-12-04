@@ -2,3 +2,10 @@
 .regal p {
   margin: 0;
 }
+
+/* El número entero en su línea, para copiarlo sin errores */
+.iban {
+  display: block;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
