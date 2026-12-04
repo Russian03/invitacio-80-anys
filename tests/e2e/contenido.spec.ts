@@ -395,21 +395,23 @@ test.describe('separaciones entre apartados', () => {
         const cajas = els.slice(0).map((e) => e.getBoundingClientRect())
         return cajas.slice(1).map((c, i) => c.top - cajas[i]!.bottom)
       })
-      for (const hueco of huecos) expect(hueco).toBeGreaterThanOrEqual(40)
+      // En el móvil, la presentación y las fotos van apretadas para que las fotos asomen en la primera pantalla
+      const apretados = width < 720 ? 2 : 0
+      for (const hueco of huecos.slice(0, apretados)) expect(hueco).toBeGreaterThanOrEqual(16)
+      for (const hueco of huecos.slice(apretados)) expect(hueco).toBeGreaterThanOrEqual(40)
     })
   }
 })
 const REGAL = 'No admeto regals, però si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts.'
 
 test.describe('aportación', () => {
-  test('el texto está en catalán, con el número de cuenta marcado como pendiente', async ({ page }) => {
+  test('el texto está en catalán, sin publicar el número de cuenta', async ({ page }) => {
     await page.goto('/')
     await abrirCarta(page)
     const regal = page.getByRole('complementary', { name: 'Aportació' })
     await expect(regal.locator('p')).toHaveText(REGAL)
     await expect(regal.locator('dt')).toHaveText('Número de compte')
-    await expect(regal.locator('dd .nomes-lectors')).toHaveText('pendent')
-    await expect(regal.locator('dd [aria-hidden="true"]')).toHaveText('ES•• •••• •••• •••• •••• ••••')
+    await expect(regal.locator('dd')).toHaveText('Demaneu-me’l')
   })
 
   test('va entre «On i quan?» y la confirmación', async ({ page }) => {

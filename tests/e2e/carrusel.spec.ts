@@ -470,3 +470,13 @@ test.describe('carrusel: estados', () => {
     })
   }
 })
+
+for (const [ancho, alto] of [[360, 640], [393, 727], [412, 800]] as const) {
+  test(`en un móvil de ${ancho} × ${alto} las fotos asoman sin desplazar`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto })
+    await page.goto('/')
+    await abrirCarta(page)
+    const arribaFotos = await page.locator('.foto').first().evaluate((e) => e.getBoundingClientRect().top)
+    expect(arribaFotos).toBeLessThan(alto - 60)
+  })
+}

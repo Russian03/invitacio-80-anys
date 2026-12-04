@@ -4,7 +4,7 @@
 
 Invitación web en catalán a un 80 cumpleaños, pensada primero para el móvil y para invitados de todas las edades: un sobre que se abre solo, una carta que sale de él, fotos apiladas y un formulario de confirmación.
 
-> **Estado:** publicada en <https://russian03.github.io/invitacio-80-anys/>. Falta el número de cuenta. Las respuestas se guardan en una hoja de cálculo (ver [Respuestas](#respuestas)).
+> **Estado:** publicada en <https://russian03.github.io/invitacio-80-anys/>. Las respuestas se guardan en una hoja de cálculo (ver [Respuestas](#respuestas)).
 
 ## Tecnología
 
@@ -98,7 +98,7 @@ Para publicar, con la hoja ya preparada y en este orden:
 
 A partir de ahí, cada cambio en `main` se publica solo en `https://russian03.github.io/invitacio-80-anys/`.
 
-Antes de publicar, recordar que serán visibles para cualquiera el código y la web, incluidos los textos, las fotos, el lugar, la fecha y el número de cuenta. La etiqueta `noindex` pide a los buscadores que no la indexen, pero no restringe el acceso.
+Antes de publicar, recordar que serán visibles para cualquiera el código y la web, incluidos los textos, las fotos, el lugar y la fecha. El número de cuenta no se publica: la invitación dice que se pida. La etiqueta `noindex` pide a los buscadores que no la indexen, pero no restringe el acceso.
 
 ## Privacidad y seguridad
 

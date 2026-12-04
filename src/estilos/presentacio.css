@@ -65,3 +65,33 @@
     margin: 0;
   }
 }
+
+/*
+ * En el móvil, la parte de arriba va apretada para que las fotos asomen en la primera pantalla y se entienda que hay que
+ * seguir bajando.
+ */
+@media (max-width: 719px) {
+  .carta {
+    padding-top: var(--esp-3);
+  }
+
+  .carta-cabecera .subtitulo {
+    font-size: 1.125rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* El trazo alto de la «K» sobresale de su línea: necesita este aire para no pisar la de arriba */
+  .carta-cabecera .titulo-script {
+    margin: var(--esp-4) 0 0;
+    line-height: 0.95;
+  }
+
+  .carta > .presentacio,
+  .carta > .carrusel {
+    margin-top: var(--esp-4);
+  }
+
+  .presentacio p {
+    line-height: 1.3;
+  }
+}
