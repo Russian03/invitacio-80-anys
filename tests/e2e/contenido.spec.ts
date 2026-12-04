@@ -402,16 +402,15 @@ test.describe('separaciones entre apartados', () => {
     })
   }
 })
-const REGAL = 'No admeto regals, però si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts.'
+const REGAL = 'No admeto regals, però si voleu fer alguna cosa, tant el menjador del Raval com jo estarem molt contents i agraïts. Número de compte del menjador: ES71 0049 4266 6025 1404 4685'
 
 test.describe('aportación', () => {
-  test('el texto está en catalán, sin publicar el número de cuenta', async ({ page }) => {
+  test('el texto está en catalán, con el número de cuenta del menjador', async ({ page }) => {
     await page.goto('/')
     await abrirCarta(page)
     const regal = page.getByRole('complementary', { name: 'Aportació' })
     await expect(regal.locator('p')).toHaveText(REGAL)
-    await expect(regal.locator('dt')).toHaveText('Número de compte')
-    await expect(regal.locator('dd')).toHaveText('Demaneu-me’l')
+    await expect(regal.locator('dl')).toHaveCount(0)
   })
 
   test('va entre «On i quan?» y la confirmación', async ({ page }) => {
@@ -428,12 +427,12 @@ test.describe('maquetación', () => {
   const cajas = (page: import('@playwright/test').Page, selectores: string[]) =>
     page.evaluate((ss) => ss.map((s) => document.querySelector(s)!.getBoundingClientRect().toJSON() as DOMRect), selectores)
 
-  test('en ordenador las fotos van encima de «On i quan?», centradas, y el texto al lado de la cuenta', async ({ page }) => {
+  test('en ordenador las fotos van encima de «On i quan?», centradas', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto('/')
     await abrirCarta(page)
-    const [carta, fotos, onQuan, calendari, boton, texto, compte] = await cajas(page, [
-      '#carta', '#carrusel', '.on-quan', '.calendari', '.pastilla', '.regal p', '.compte',
+    const [carta, fotos, onQuan, calendari, boton] = await cajas(page, [
+      '#carta', '#carrusel', '.on-quan', '.calendari', '.pastilla',
     ])
     expect(fotos!.bottom).toBeLessThanOrEqual(onQuan!.top)
     const centro = (c: DOMRect) => c.left + c.width / 2
@@ -443,16 +442,15 @@ test.describe('maquetación', () => {
       expect(Math.abs(c.left - onQuan!.left)).toBeLessThanOrEqual(1)
       expect(Math.abs(c.right - onQuan!.right)).toBeLessThanOrEqual(1)
     }
-    expect(texto!.right).toBeLessThanOrEqual(compte!.left)
   })
 
   test('en móvil van uno debajo de otro', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
     await abrirCarta(page)
-    const [fotos, onQuan, texto, compte] = await cajas(page, ['#carrusel', '.on-quan', '.regal p', '.compte'])
+    const [fotos, onQuan, texto] = await cajas(page, ['#carrusel', '.on-quan', '.regal p'])
     expect(fotos!.bottom).toBeLessThanOrEqual(onQuan!.top)
-    expect(texto!.bottom).toBeLessThanOrEqual(compte!.top)
+    expect(onQuan!.bottom).toBeLessThanOrEqual(texto!.top)
   })
 
   test('el texto va alineado a la izquierda; solo se centran la cabecera y el título de la respuesta', async ({ page }) => {

@@ -98,7 +98,7 @@ Para publicar, con la hoja ya preparada y en este orden:
 
 A partir de ahí, cada cambio en `main` se publica solo en `https://russian03.github.io/invitacio-80-anys/`.
 
-Antes de publicar, recordar que serán visibles para cualquiera el código y la web, incluidos los textos, las fotos, el lugar y la fecha. El número de cuenta no se publica: la invitación dice que se pida. La etiqueta `noindex` pide a los buscadores que no la indexen, pero no restringe el acceso.
+Antes de publicar, recordar que serán visibles para cualquiera el código y la web, incluidos los textos, las fotos, el lugar, la fecha y el número de cuenta del menjador. La etiqueta `noindex` pide a los buscadores que no la indexen, pero no restringe el acceso.
 
 ## Privacidad y seguridad
 
