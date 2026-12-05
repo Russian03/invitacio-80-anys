@@ -411,6 +411,8 @@ test.describe('aportación', () => {
     const regal = page.getByRole('complementary', { name: 'Aportació' })
     await expect(regal.locator('p')).toHaveText(REGAL)
     await expect(regal.locator('dl')).toHaveCount(0)
+    // El móvil no debe tomar el número de cuenta por un teléfono
+    await expect(page.locator('meta[name="format-detection"]')).toHaveAttribute('content', 'telephone=no')
   })
 
   test('va entre «On i quan?» y la confirmación', async ({ page }) => {
